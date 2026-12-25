@@ -1,0 +1,39 @@
+<!doctype html><html lang="it"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102333"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sono Gianni!"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone/icona-192.png"><link rel="apple-touch-icon" href="icone/icona-192.png">
+<title>Sono Gianni! • Il tuo eroe di quartiere</title>
+<meta name="claude:search" content="Sono Gianni! è un gioco di avventura 3D in terza persona, in italiano, da telefono e computer. Si cammina e si pedala in una cittadina di mare in dieci capitoli con dialoghi a fumetti, minigiochi a tempo e di memoria e un inseguimento in bicicletta. Grafica 3D con mare, lido, strade e personaggi stilizzati; avventura per famiglie.">
+<link rel="stylesheet" href="stile.css">
+<div id="hud" hidden>
+ <div id="chip"><small id="chipOra"></small><b id="chipTit"></b><div id="tacche" title="Tacche di energia"></div></div>
+ <div id="obj" role="status" aria-live="polite"><span id="freccia" aria-hidden="true">➤</span><span id="objTxt"></span><i id="objDist"></i></div>
+ <div id="loc"></div>
+ <nav id="top"><button id="bMappa" aria-label="Mappa">🗺️</button><button id="bMenu" aria-label="Pausa e menu">☰</button></nav>
+ <div id="joy" aria-hidden="true"><div id="knob"></div></div>
+ <div id="destra"><button id="bCorri" aria-pressed="false">🏃 Corri</button><button id="bAzione" hidden></button></div>
+ <div id="aiuto">W A S D · cammina　⇧ · corri　E · azione　trascina · guarda　Esc · pausa</div>
+</div>
+<div id="bici" hidden>
+ <div id="biciBarre"><label>Distanza dai ladri<meter id="mDist" min="0" max="60" low="15" high="42" optimum="20"></meter><span id="tDist"></span></label><label>Fiato<meter id="mFiato" min="0" max="1" low=".25" optimum="1"></meter></label><span id="tVel"></span></div>
+ <button id="b999">A 9 e 99!</button>
+ <div id="biciPad"><button data-b="sx" aria-label="Sinistra">◀</button><button data-b="dx" aria-label="Destra">▶</button></div>
+ <div id="biciPed"><button data-b="freno">Frena</button><button data-b="pedala">Pedala</button></div>
+</div>
+<div id="nastro" hidden></div>
+<div id="bolle"></div><div id="boom"></div>
+<div id="mini" hidden></div>
+<div id="dlg" hidden role="dialog" aria-live="polite"><img id="dlgImg" alt=""><div><b id="dlgNome"></b><p id="dlgTxt"></p><div id="dlgScelte"></div></div><span id="dlgAvanti">▼</span></div>
+<div id="sott" hidden></div>
+<div id="avviso" hidden></div>
+<div id="carta" hidden></div>
+<div id="buio"></div>
+<div id="menu"></div>
+<dialog id="panel"><button id="close" onclick="panel.close()">Chiudi ×</button><b>TORTORA MARINA</b><br><span id="mapNote"></span>
+<canvas id="map" width="1000" height="1000"></canvas>
+<nav id="mapVai"><button onclick="vista(44,202,1.05)">Via Guarasci · Chiesa</button><button onclick="vista(64,203,-.42)">Parco Stella Maris</button><button onclick="go(0,10)">Armonia</button><button onclick="go(90,10,-1.62)">Lungomare</button><button onclick="go(98,394.6,-1.57)">Corso Aldo Moro</button><button onclick="go(4.9,30.23)">Via Cilea</button></nav>
+<p id="gps"></p><a id="google" target="_blank" rel="noopener">Confronta su Google Maps ↗</a>
+<p>Studio 3D della Marina e dintorni. Strade, costa e sagome da OpenStreetMap. Profilo montuoso da Mapzen Terrain Tiles (SRTM), area giocabile piana, altezze in gran parte stimate, facciate disegnate per procedura sullo stile delle case della Marina. Lido modellato su riferimenti fotografici, dimensioni e posizione da verificare. Nessuna immagine di Google incorporata.</p>
+<a target="_blank" rel="noopener" href="https://www.spiagge.it/stabilimenti-balneari/18019-lido-armonia/">Riferimento del lido ↗</a> <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a><p>Materiali Poly Haven · CC0. <a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/data-sources.md">Fonti altimetriche</a></p></dialog>
+<script src="three.min.js"></script><script src="citta.js"></script><script src="quote.js"></script><script src="scena.js"></script><script src="mondo.js"></script><script src="strade.js"></script><script src="piazza.js"></script><script src="notte.js"></script><script src="gioco.js"></script><script src="post.js"></script><script src="attori.js"></script><script src="audio.js"></script><script src="giochi.js"></script><script src="storia.js"></script><script src="capitoli.js"></script><script src="menu.js"></script>
+</html>

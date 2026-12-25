@@ -1,0 +1,15 @@
+[
+["gianni","Gianni","Giocabile. Zio dell’autore, scherzoso. Dice spesso «a 9 e 99». Nessun potere soprannaturale.","gianni",0,1024,0,1536,0,10,1.78],
+["enea","Enea","Proprietario del Lido Armonia. Conosce Gianni e lo chiama al momento del furto.","amici",0,259,80,955,2,2,1.78],
+["aldo","Aldo","Propone le bocce. Fa il serio e poi misura le distanze con una ciabatta.","amici",260,522,120,955,-3,-16,1.7],
+["fortunato","Fortunato","Lancia la sfida di racchettoni e tiene il conto dei palleggi.","amici",523,756,44,955,4,-18,1.85],
+["gennaro","Gennaro","Organizza il pranzo e racconta le ordinazioni come una telecronaca.","amici",757,1015,63,955,-1.7,-8,1.8],
+["mariano","Mariano","Nota il lucchetto rosso e aiuta a ricostruire la sequenza del furto.","amici",1016,1280,84,955,-4,4,1.8],
+["vincenzo","Vincenzo","Indica a Gianni la strada del ritorno e aiuta a radunare i ragazzi.","amici",1281,1536,73,955,44,196,1.78],
+["ladro1","Cappuccio nero","Il primo ladro perde il controllo davanti ai gonfiabili.","spiaggia",0,269,22,978,34,4,1.82],
+["ladro2","Cappuccio blu","Il secondo cerca di tornare al lido dal parco.","spiaggia",270,552,117,978,39,4,1.68],
+["agente","Agente","Prende in consegna i ladri e controlla i dettagli delle bici.","spiaggia",553,806,24,978,6,6,1.74],
+["passante","Signora Rosa","Passante. Una sola battuta in dialetto leggero da verificare localmente.","spiaggia",807,1088,110,978,-6,9,1.6],
+["bimbo","Nico","Riconosce il campanello con la stella e fa l’ultima domanda.","spiaggia",1089,1314,279,978,-1.6,3,1.29],
+["bimba","Mia","Si ricorda del nastro sul manubrio e dello zaino dimenticato.","spiaggia",1315,1536,287,978,1.4,-12,1.28]
+]
