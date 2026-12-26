@@ -90,7 +90,7 @@ function details(){
      if(kp%2==0){box(X-uz*.75,6.35,Z+ux*.75,.07,.07,1.5,0x7c8285,ry);box(X-uz*1.5,6.3,Z+ux*1.5,.22,.12,.6,0xc9cdd0,ry);LUCI.push([X-uz*1.5,6.2,Z+ux*1.5])}
      const te=[-.55,0,.55].map(k=>[X-uz*k,7.12,Z+ux*k]);if(prima)for(let k=0;k<3;k++){const A=prima[k],B=te[k];for(let i=0;i<8;i++){const P=u=>[A[0]+(B[0]-A[0])*u,A[1]-2.6*u*(1-u),A[2]+(B[2]-A[2])*u];fili.push(...P(i/8),...P((i+1)/8))}}prima=te}
     rest-=L}}
-  giardini()
+  giardini();dettagliCitta()
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(fili,3));S.add(new T.LineSegments(g,new T.LineBasicMaterial({color:0x24282c,transparent:true,opacity:.75})))
   // ciuffi d'erba nel parco, lungo i muri e sul bordo della spiaggia
   const s2=i=>{const v=Math.sin(i*127.1)*43758.5;return v-Math.floor(v)};for(let i=0;i<2600;i++){const X=14+122*s2(i),Z=22+176*s2(i+9999),h=.22+.3*s2(i+555);if(incrocio(X,Z,null,.2)||PIAZZA.nel(X,Z)&&verde(X,Z)<1)continue;box(X,-.01,Z,h*1.5,h,h*1.5,[0xffffff,0xf4e8c0,0xe2f0c8][i%3],i,erbettaG)}
@@ -128,7 +128,7 @@ function lampioni(sera){
   for(let i=-34;i<105;i+=16)LUCI.push([i,4.0,193.5+i*.043+.89]);for(let x=-220;x<950;x+=22)if(Math.abs(x)>8)LUCI.push([x,4.8,7-x*.051])
   const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,1,32,32,32);r.addColorStop(0,'rgba(255,236,200,1)');r.addColorStop(.16,'rgba(255,196,110,.75)');r.addColorStop(.5,'rgba(255,150,60,.16)');r.addColorStop(1,'rgba(255,130,40,0)');g.fillStyle=r;g.fillRect(0,0,64,64)
   const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(LUCI.flatMap(l=>l.slice(0,3)),3));aloni=new T.Points(b,new T.PointsMaterial({map:new T.CanvasTexture(c),size:3.4,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,color:new T.Color(1.7,1.35,1)}));aloni.material.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz*=1.-.5/max(1.,length(mvPosition.xyz));gl_Position=projectionMatrix*mvPosition;')};aloni.frustumCulled=false;S.add(aloni)
-  const pg=new T.PlaneGeometry(1,1);pg.rotateX(-Math.PI/2);pozze=new T.InstancedMesh(pg,new T.MeshBasicMaterial({map:aloni.material.map,color:0xffa95a,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3}),LUCI.length);const m=new T.Matrix4();LUCI.forEach((l,i)=>{m.makeScale(l[3]??15,1,l[3]??15).setPosition(l[0],.13,l[2]);pozze.setMatrixAt(i,m)});pozze.frustumCulled=false;S.add(pozze)}
+  const pg=new T.PlaneGeometry(1,1);pg.rotateX(-Math.PI/2);pozze=new T.InstancedMesh(pg,new T.MeshBasicMaterial({map:aloni.material.map,color:0xffa95a,transparent:true,depthWrite:false,blending:T.AdditiveBlending,polygonOffset:true,polygonOffsetFactor:-3}),LUCI.length);const m=new T.Matrix4();LUCI.forEach((l,i)=>{m.makeScale(l[3]??15,1,l[3]??15).setPosition(l[0],.13,l[2]);pozze.setMatrixAt(i,m)});pozze.frustumCulled=false;S.add(pozze);dettagliFine()}
  let k=Math.max(0,Math.min(1,(sera-.6)/.35));for(let l of luciSera)l.intensity=Math.max(0,sera-.45)*(34-20*cielo.notte)
  for(let l of luciMobili)l.intensity=k*(34-6*cielo.notte)*(l.userData.f||1);aloni.visible=k>.02;aloni.material.opacity=k;pozze.visible=k>.02;piazzaLuci(sera,cielo.notte);pozze.material.opacity=k*(.16+.20*cielo.notte);if(typeof matVivi!='undefined'&&matVivi)matVivi.emissiveIntensity=k*1.9}
 let tLuci=0

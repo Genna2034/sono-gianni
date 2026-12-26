@@ -1,17 +1,17 @@
 // Sono Gianni! — motore: scena, mondo, movimento, camera. La città nasce dai dati OSM in citta.js.
 const T=THREE,S=new T.Scene(),C=new T.PerspectiveCamera(60,1,.12,6500),R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),el=R.domElement
 el.id='game';document.body.prepend(el)
-let QUAL=1,RIDOTTA=false;const QFISSA=new URLSearchParams(location.search).get('q');try{QUAL=+(localStorage.getItem('gianni.qualita')||1)}catch(e){}
+let QUAL=1,RIDOTTA=false;const QFISSA=new URLSearchParams(location.search).get('q');try{QUAL=+(localStorage.getItem('gianni.qualita')??livelloIniziale())}catch(e){}
 if(QFISSA!==null)QUAL=+QFISSA;
-function resize(){R.setPixelRatio(Math.min(RIDOTTA?1:[1,1.5,2][QUAL],devicePixelRatio));R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<.8?74:C.aspect<1.2?66:60;C.updateProjectionMatrix()}
+function resize(){R.setPixelRatio(Math.min([1,1.5,2,3][QUAL],devicePixelRatio)*AD.scala);R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<.8?74:C.aspect<1.2?66:60;C.updateProjectionMatrix()}
 addEventListener('resize',resize);resize()
 const sun=new T.DirectionalLight(0xffedcd,2),sky=new T.HemisphereLight(0xfffaff,0xffddb5,1.8)
 S.add(sun,sky)
 let dusk=false,air=false
 const cube=new T.BoxGeometry(),ball=new T.SphereGeometry(.5,12,9),cyl=new T.CylinderGeometry(.5,.5,1,12),cone=new T.CylinderGeometry(.1,.5,1,12),mat=new T.MeshLambertMaterial({side:T.DoubleSide}),batch=new Map(),tmp=new T.Object3D()
 function box(x,y,z,w,h,d,c,ry=0,g=cube,rz=0){if(g===cube&&(c===0xbd825c||c===0xc08d60||c===0xc79367))g=plank;tmp.position.set(x,y,z);tmp.scale.set(w,h,d);tmp.rotation.set(0,ry,rz);tmp.updateMatrix();if(!batch.has(g))batch.set(g,[]);batch.get(g).push([tmp.matrix.clone(),new T.Color(c)])}
-function flush(){for(let [g,a] of batch){const M=g===plank?matLegno:g.userData.mat||mat,cel=new Map();for(let e of a){let m=e[0].elements,k=Math.floor(m[12]/160)+'_'+Math.floor(m[14]/160);if(!cel.has(k))cel.set(k,[]);cel.get(k).push(e)}
- for(let l of cel.values()){let m=new T.InstancedMesh(g,M,l.length);l.forEach(([p,c],i)=>{m.setMatrixAt(i,p);m.setColorAt(i,c)});m.castShadow=g.userData.ombra!==false;m.receiveShadow=true;m.computeBoundingSphere();S.add(m)}}batch.clear()}
+function flush(){for(let [g,a] of batch){const M=g===plank?matLegno:g.userData.mat||mat,LS=g.userData.basso?72:160,cel=new Map();for(let e of a){let m=e[0].elements,k=Math.floor(m[12]/LS)+'_'+Math.floor(m[14]/LS);if(!cel.has(k))cel.set(k,[]);cel.get(k).push(e)}
+ for(let l of cel.values()){let m=new T.InstancedMesh(g,M,l.length);l.forEach(([p,c],i)=>{m.setMatrixAt(i,p);m.setColorAt(i,c)});m.castShadow=g.userData.ombra!==false;m.receiveShadow=true;m.computeBoundingSphere();if(g.userData.basso){m.userData.alta=g;m.userData.bassa=g.userData.basso;DT.lod.push(m)}else if(g.userData.vicino||g===erbettaG){m.userData.taglio=g===erbettaG?130:28;DT.lod.push(m)}S.add(m)}}batch.clear()}
 const matLegno=matMondo('legno.jpg',.8,[2.5,4.4,8.2])
 const plank=cube.clone(),timber=trama("legno.jpg");const wood=0xbd825c,cream=0xfff5dc,green=0x078974
 // PRIMA_FILA: ombrelloni animati del capitolo 2. OST: ostacoli circolari [x,z,raggio] (pali, vasi, arredi).
@@ -239,7 +239,7 @@ function frame(now){
  requestAnimationFrame(frame);let dt=Math.min(.07,(now-last)/1000);last=now
  quadri++;if(now-tFps>1000){G.fps=quadri*1000/(now-tFps);quadri=0;tFps=now}
  // se il dispositivo fatica per alcuni secondi, la qualità scende da sola di un gradino
- if(quadri==0&&!G.paused&&!G.senzaDisegno&&typeof AUTO!='undefined'&&!AUTO&&QFISSA===null){lenti=G.fps<21?lenti+1:0;if(lenti>=5&&!RIDOTTA&&R.getPixelRatio()>1){lenti=0;RIDOTTA=true;resize()}else if(lenti>=6&&QUAL>0){lenti=0;SALVA.imp.qualita=QUAL-1;applica();if(typeof avvisa=='function')avvisa('Grafica alleggerita per mantenere il gioco fluido (si cambia in Impostazioni).',3.5)}}
+ if(quadri==0&&!G.paused&&!G.senzaDisegno&&typeof AUTO!='undefined'&&!AUTO&&QFISSA===null){adatta(G.fps);lenti=G.fps<21&&AD.scala<=.62?lenti+1:0;RIDOTTA=AD.scala<.8;if(lenti>=5&&QUAL>0){lenti=0;SALVA.imp.qualita=QUAL-1;applica();if(typeof avvisa=='function')avvisa('Grafica alleggerita per mantenere il gioco fluido (si cambia in Impostazioni).',3.5)}}
  if(!G.paused&&!panel.open&&!document.hidden&&!G.senzaDisegno)passo(dt)
  if(G.senzaDisegno)return
  updateSky(dt);post.disegna(dt)}
